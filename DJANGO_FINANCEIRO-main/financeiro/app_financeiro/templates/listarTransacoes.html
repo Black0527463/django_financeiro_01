@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transações</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h1 class="h3 mb-0">Transações</h1>
+                <a href="{% url 'adicionar_transacao' %}" class="btn btn-light text-primary">Adicionar transação</a>
+            </div>
+            <div class="card-body">
+                {% if transacoes %}
+                    <div class="table-responsive">
+                        <table class="table table-striped table-hover align-middle mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Descrição</th>
+                                    <th>Valor</th>
+                                    <th>Tipo</th>
+                                    <th>Status</th>
+                                    <th>Vencimento</th>
+                                    <th>Pagamento</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for transacao in transacoes %}
+                                <tr>
+                                    <td>{{ transacao.id }}</td>
+                                    <td>{{ transacao.descricao }}</td>
+                                    <td>R$ {{ transacao.valor|floatformat:2 }}</td>
+                                    <td>{{ transacao.tipo }}</td>
+                                    <td>
+                                        <span class="badge bg-secondary">{{ transacao.status }}</span>
+                                    </td>
+                                    <td>{{ transacao.data_vencimento|date:"d/m/Y" }}</td>
+                                    <td>
+                                        {% if transacao.data_pagamento %}
+                                            {{ transacao.data_pagamento|date:"d/m/Y" }}
+                                        {% else %}
+                                            <span class="text-muted">-</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <div class="d-flex gap-2">
+                                            <a href="{% url 'editar_transacao' transacao.id %}" class="btn btn-warning btn-sm">Editar</a>
+                                            <a href="{% url 'deletar_transacao' transacao.id %}" class="btn btn-danger btn-sm">Excluir</a>
+                                        </div>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="alert alert-info mb-0">
+                        Nenhuma transação cadastrada ainda.
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
